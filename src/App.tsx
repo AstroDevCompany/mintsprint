@@ -47,6 +47,7 @@ import type {
 
 const PRODUCT_URL = "https://mintflow.dev/products";
 const UPDATE_FEED = "https://raw.githubusercontent.com/AstroDevCompany/mint-update-links/refs/heads/main/mintsprint.ini";
+const LOGO_URL = "/mintsprint-logo.png";
 
 type PageKey =
   | "dashboard"
@@ -294,11 +295,7 @@ function App() {
       <aside className="w-64 border-r border-white/5 bg-black/30 backdrop-blur-xl hidden lg:flex flex-col p-4 gap-4">
         <div className="flex items-center gap-3 px-3">
           <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 shadow-glow flex items-center justify-center overflow-hidden">
-            <img
-              src="/mintsprint-logo.png"
-              alt="MintSprint logo"
-              className="h-10 w-10 object-cover"
-            />
+            <img src={LOGO_URL} alt="MintSprint logo" className="h-10 w-10 object-cover" />
           </div>
           <div>
             <p className="text-sm text-slate-400">MintFlow Technologies</p>
