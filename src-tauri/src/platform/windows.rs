@@ -1,8 +1,7 @@
 use std::{env, fs, path::Path, path::PathBuf};
 
 use anyhow::{anyhow, Result};
-use winreg::enums::*;
-use winreg::RegKey;
+use winreg::{enums::*, types::FromRegValue, RegKey};
 
 use crate::models::StartupEntry;
 
@@ -15,7 +14,7 @@ pub fn run_key_entries() -> Vec<StartupEntry> {
     if let Some(key) = run_key {
         for item in key.enum_values().flatten() {
             let name = item.0;
-            if let Ok(val) = item.1.to_string() {
+            if let Ok(val) = String::from_reg_value(&item.1) {
                 entries.push(StartupEntry {
                     name: name.clone(),
                     path: val,
